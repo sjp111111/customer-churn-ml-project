@@ -1,0 +1,41 @@
+{
+    "monitoring_frequency": "Daily",
+    "feature_drift": {
+        "metric": "Population Stability Index",
+        "low": "PSI < 0.10",
+        "moderate": "0.10 <= PSI < 0.25",
+        "high": "PSI >= 0.25",
+        "action": "Investigate feature distribution changes"
+    },
+    "statistical_drift": {
+        "metric": "Kolmogorov-Smirnov test",
+        "alert_condition": "p-value < 0.01",
+        "action": "Investigate statistically significant numerical drift"
+    },
+    "system_monitoring": {
+        "latency_metric": "p95 latency",
+        "latency_alert_ms": 200,
+        "error_rate_alert_percent": 1,
+        "monitoring_frequency": "Continuous"
+    },
+    "model_performance": {
+        "metrics": [
+            "PR-AUC",
+            "Recall",
+            "Precision",
+            "F1-score"
+        ],
+        "recall_alert_threshold": 0.7,
+        "evaluation_frequency": "Monthly or when actual labels become available"
+    },
+    "retraining_policy": {
+        "trigger": "Confirmed feature drift or model performance degradation",
+        "action": "Investigate, retrain, validate and approve before deployment",
+        "automatic_retraining": false
+    },
+    "fallback_strategy": {
+        "action": "Return HTTP 503",
+        "alternative": "Manual review",
+        "automatic_default_prediction": false
+    }
+}
