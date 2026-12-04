@@ -1,0 +1,7 @@
+{
+    "model_name": "Logistic Regression",
+    "decision_threshold": 0.5399999999999998,
+    "positive_class": 1,
+    "negative_class": 0,
+    "random_state": 42
+}
